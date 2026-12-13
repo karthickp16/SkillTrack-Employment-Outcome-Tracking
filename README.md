@@ -16,7 +16,7 @@ SkillTrack brings four key functions together:
 
 ## Prototype links
 - **Figma design and clickable prototype:** https://www.figma.com/design/rYKhJJhyuxVWsArUqXoWc2/
-- **PowerPoint idea pitch:** see the presentation source shared by Team Newton (upload of the original PPTX is still pending).
+- **PowerPoint idea pitch:** see the presentation source shared by Team Newton.
 - **Database workbook:** [SkillTrack_Database.xlsx](Database/SkillTrack_Database.xlsx)
 
 ## Repository structure
