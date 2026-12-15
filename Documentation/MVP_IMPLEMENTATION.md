@@ -6,9 +6,9 @@ This web MVP demonstrates the core SkillTrack journey: register a trainee, recor
 ## Screens
 | Screen | Main capability |
 |---|---|
-| Admin Dashboard | Counts, employment-status chart, latest updates and follow-ups |
+| Admin Dashboard | Counts, employment-status visualisations, latest updates and follow-up overview |
 | Trainee Management | Search/filter trainees and open a profile |
-| Follow-up Tracker | Review due dates, consent state and completion status |
+| Follow-up Tracker | Review due dates, consent state and completion |
 | Employer Verification | Record pending, verified or unable-to-confirm status |
 | Impact Analytics | Calculate placement, salary, verification and job-relevance indicators |
 | Register Trainee | Create a profile and schedule 3-/6-month check-ins |
@@ -19,11 +19,11 @@ The browser demo contains four collections corresponding to the Excel workbook: 
 
 ## Behaviour included
 - A unique trainee ID is generated on registration.
-- Registration adds 3-month and 6-month follow-up tasks based on the certification date.
-- If consent is not recorded, follow-ups are placed on `Consent needed` and cannot be marked completed.
-- Employment updates are stored separately so that history is preserved.
+- Registration adds three- and six-month follow-up tasks based on certification date.
+- If consent is not recorded, follow-ups are marked `Consent needed` and cannot be completed.
+- Employment updates are separate records so that a trainee's history is preserved.
 - Employer verification is a separate record. The app never claims to contact an employer; users should mark `Verified` only after receiving confirmation outside the app.
-- Indicators are recalculated after each change.
+- Programme indicators are recalculated after each change.
 - JSON backup and employment-update CSV export are available.
 
 ## Metric definitions
@@ -35,5 +35,12 @@ The browser demo contains four collections corresponding to the Excel workbook: 
 
 These are prototype indicators, not independent placement-audit results.
 
-## Storage and security
-Version 1.0 uses browser `localStorage`; data does not sync to other people or devices. There is no login or role-based access. Only fictional sample data should be used. Before actual trainee information is entered, connect the database, configure authentication and row-level security, restrict staff access, and define consent, retention, correction and deletion procedures.
+## Hosting and storage
+- The public MVP is hosted through GitHub Pages.
+- It starts from `index.html`; the current deployed entry page contains the bundled app assets.
+- Changes are saved in browser `localStorage`.
+- Data does not sync to other people or devices. There is no login or role-based access.
+- The Supabase schema is a starter and has not been applied to a live project.
+
+## Security and privacy
+Only fictional sample data should be used. Before actual trainee information is entered, connect a backend database, configure authentication and row-level security, restrict staff access, and define consent, retention, correction and deletion procedures.

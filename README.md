@@ -6,15 +6,15 @@ SkillTrack is a browser-based minimum viable prototype for following trainees af
 
 ## Live website
 
-After GitHub Pages deployment is enabled and the deployment workflow succeeds, the site will be available at:
+**[Open SkillTrack](https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/)**
 
-https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
+The public website is deployed with GitHub Pages. No sign-in is required for the fictional demo dataset.
 
 ## Run locally
 
-No build tools or package installation are required.
+No package installation or build step is needed.
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open a terminal in the project folder and run:
 
    ```bash
@@ -23,17 +23,17 @@ No build tools or package installation are required.
 
 3. Visit `http://localhost:8080`.
 
-The site loads the compressed assets `app.part1.js.gz`, `app.part2.js.gz`, `app.part3.js.gz` and `styles.css.gz`. Readable source files are included in the source ZIP in the project assets.
+The deployed entry page contains a compressed application bundle and loads it in the browser. The GitHub Pages build is handled by `.github/workflows/deploy.yml`.
 
 ## Main screens and working features
 
-- **Admin Dashboard:** employment counts, placement indicator, verification count and follow-up overview.
-- **Trainee Management:** register, search, filter and open trainee profiles.
-- **Follow-up Tracker:** review 3-/6-month tasks, due dates, consent state and completion.
+- **Admin Dashboard:** employment counts, placement indicator, verification count, follow-up overview, recent updates and programme metrics.
+- **Trainee Management:** list, search, filter and open trainee profiles.
+- **Follow-up Tracker:** review three- and six-month tasks, due dates, consent state and completion status.
 - **Employer Verification:** record pending, verified or unable-to-confirm status.
 - **Impact Analytics:** calculate placement rate, average reported salary, verification coverage and job relevance.
-- **Register Trainee:** generate a unique trainee ID and schedule 3-/6-month follow-ups.
-- **Trainee Profile & Update:** review the trainee record and history; add employment updates, follow-ups and verification records.
+- **Register Trainee:** create a trainee record with a generated unique ID and planned follow-ups.
+- **Trainee Profile & Update:** review profile/history and add employment updates, follow-ups and verification records.
 - **Data export:** download a JSON backup and export employment updates as CSV.
 
 ## Database structure
@@ -49,13 +49,13 @@ The same `Trainee_ID` links a trainee's registration to their updates, follow-up
 
 ## Current implementation status and limits
 
-- Version 1.0 runs in a browser and stores changes in that browser's `localStorage`.
+- Version 1.0 is a working browser MVP. New changes are saved in that browser's `localStorage`.
 - Records do **not** sync across devices or users. There is no login/authentication or shared backend in this version.
-- Follow-up reminders are not sent automatically.
+- Follow-up reminders are not automatically sent.
 - The app does not contact or authenticate employers. Verification is a manual record of confirmation received outside the app.
 - Dashboard metrics are recalculated from the data stored in the current browser.
-- Starter records are fictional. Contact-number and employer-contact placeholders from the source workbook are intentionally left blank.
-- The Figma prototype and website are separate deliverables; this web app is not a live Figma-to-database integration.
+- Starter records are fictional. Contact-number and employer-contact fields are left blank.
+- The Figma prototype, website and Excel workbook are separate deliverables; the website is not connected to Figma or the Excel file.
 
 Do not enter real trainee or employer personal information into this public demo. Before using real data, implement authentication, role-based access, row-level security, audit logs, retention controls and an approved consent/privacy process.
 
@@ -76,4 +76,4 @@ A starter relational schema is provided at [`supabase/schema.sql`](supabase/sche
 
 ## Deployment
 
-This repository includes a GitHub Actions workflow in `.github/workflows/deploy.yml`. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, then push to `main` or run the workflow manually. The public URL above becomes available after the workflow succeeds.
+GitHub Pages is configured to use **GitHub Actions**. Each push to `main` runs the deployment workflow. See [workflow runs](https://github.com/karthickp16/SkillTrack-Employment-Outcome-Tracking/actions/workflows/deploy.yml) for deployment status.
