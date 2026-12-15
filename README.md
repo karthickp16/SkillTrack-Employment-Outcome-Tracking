@@ -1,51 +1,79 @@
-# SkillTrack – Employment Outcome Tracking System
+# SkillTrack — Employment Outcome Tracking
 
-**Team Newton | Rapid Prototyping for Engineering | Problem Statement P54**
+**Team Newton · Problem Statement P54 · Working Web MVP v1.0**
 
-SkillTrack is a proposed platform for following trainees after certification, recording employment outcomes, identifying skill gaps, and helping programme administrators understand the impact of skill-development initiatives.
+SkillTrack is a browser-based minimum viable prototype for following trainees after certification and recording employment outcomes, follow-ups and employer-verification status.
 
-## Problem
-Training programmes can record course completion and certificates, but often lack consistent information about what happens afterwards: whether trainees find work, whether the work matches their training, their reported wages, and whether they remain employed.
+## Live website
 
-## Proposed solution
-SkillTrack brings four key functions together:
-- Consent-based trainee profiles with unique trainee IDs.
-- Planned employment check-ins at 3 and 6 months.
-- Recording of employer verification status.
-- Programme-level outcome and impact analytics.
+After GitHub Pages deployment is enabled and the deployment workflow succeeds, the site will be available at:
 
-## Prototype links
-- **Figma design and clickable prototype:** https://www.figma.com/design/rYKhJJhyuxVWsArUqXoWc2/
-- **PowerPoint idea pitch:** see the presentation source shared by Team Newton.
-- **Database workbook:** [SkillTrack_Database.xlsx](Database/SkillTrack_Database.xlsx)
+https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
 
-## Repository structure
-```
-SkillTrack-Employment-Outcome-Tracking/
-├── README.md
-├── Database/
-│   └── SkillTrack_Database.xlsx
-└── Documentation/
-    ├── PROJECT_OVERVIEW.md
-    └── PRESENTATION_OUTLINE.md
-```
+## Run locally
+
+No build tools or package installation are required.
+
+1. Download or clone this repository.
+2. Open a terminal in the project folder and run:
+
+   ```bash
+   python -m http.server 8080
+   ```
+
+3. Visit `http://localhost:8080`.
+
+The site loads `app.js.gz` and `styles.css.gz`; readable, uncompressed source files are included in the downloadable source archive.
+
+## Main screens and working features
+
+- **Admin Dashboard:** employment counts, placement indicator, verification count and follow-up overview.
+- **Trainee Management:** register, search, filter and open trainee profiles.
+- **Follow-up Tracker:** review 3-/6-month tasks, due dates, consent state and completion.
+- **Employer Verification:** record pending, verified or unable-to-confirm status.
+- **Impact Analytics:** calculate placement rate, average reported salary, verification coverage and job relevance.
+- **Register Trainee:** generate a unique trainee ID and schedule 3-/6-month follow-ups.
+- **Trainee Profile & Update:** review the trainee record and history; add employment updates, follow-ups and verification records.
+- **Data export:** download a JSON backup and export employment updates as CSV.
 
 ## Database structure
-The workbook contains four worksheets:
-1. **Trainees** – trainee ID, name, consent, course, training centre, and certification date.
-2. **EmploymentUpdates** – check-in period, employment status, company, role, monthly salary, job relevance, and update date.
-3. **FollowUps** – planned check-in dates, follow-up status, and notes.
-4. **EmployerVerification** – employer details, verification status, and verification date.
 
-The same `Trainee_ID` links a trainee's information across the related worksheets.
+The initial sample records are based on `Database/SkillTrack_Database.xlsx`:
 
-## Current implementation status
-This repository documents a **prototype**, not a production application. The Figma screens demonstrate the intended user experience and navigation. The Excel workbook demonstrates the proposed data structure using fictional sample records. Figma and Excel are not yet connected to a live backend.
+1. `Trainees`
+2. `EmploymentUpdates`
+3. `FollowUps`
+4. `EmployerVerification`
 
-Automatic notifications, live employer verification, real-time analytics, and AI-based skill-gap analysis are future development possibilities, not completed features.
+The same `Trainee_ID` links a trainee's registration to their updates, follow-ups and verification records.
 
-## Sample-data and privacy note
-The workbook contains fictional demonstration records and placeholder contact values. Do not replace them with personal or employer information unless the project has appropriate consent and access controls.
+## Current implementation status and limits
 
-## Team
-**Team Newton**
+- Version 1.0 runs in a browser and stores changes in that browser's `localStorage`.
+- Records do **not** sync across devices or users. There is no login/authentication or shared backend in this version.
+- Follow-up reminders are not sent automatically.
+- The app does not contact or authenticate employers. Verification is a manual record of confirmation received outside the app.
+- Dashboard metrics are recalculated from data stored in the current browser.
+- Starter records are fictional. Contact-number and employer-contact placeholders from the source workbook are intentionally left blank.
+- The Figma prototype and website are separate deliverables; this web app is not a live Figma-to-database integration.
+
+Do not enter real trainee or employer personal information into this public demo. Before using real data, implement authentication, role-based access, row-level security, audit logs, retention controls and an approved consent/privacy process.
+
+## Backend integration — next step
+
+A starter relational schema is provided at [`supabase/schema.sql`](supabase/schema.sql). See [`Documentation/SUPABASE_SETUP.md`](Documentation/SUPABASE_SETUP.md) for setup instructions. The schema has **not** been applied to a live Supabase project, and this version does not connect to Supabase. Never put a Supabase service-role key in browser code.
+
+## Figma reference
+
+[SkillTrack — Employment Outcomes Prototype](https://www.figma.com/design/rYKhJJhyuxVWsArUqXoWc2/)
+
+## Documentation
+
+- [MVP implementation notes](Documentation/MVP_IMPLEMENTATION.md)
+- [Supabase setup guide](Documentation/SUPABASE_SETUP.md)
+- [Project overview](Documentation/PROJECT_OVERVIEW.md)
+- [Presentation outline](Documentation/PRESENTATION_OUTLINE.md)
+
+## Deployment
+
+This repository includes a GitHub Actions workflow in `.github/workflows/deploy.yml`. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, then push to `main` or run the workflow manually. The public URL above becomes available after the workflow succeeds.
