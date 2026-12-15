@@ -23,7 +23,7 @@ No build tools or package installation are required.
 
 3. Visit `http://localhost:8080`.
 
-The site loads `app.js.gz` and `styles.css.gz`; readable, uncompressed source files are included in the downloadable source archive.
+The site loads the compressed assets `app.part1.js.gz`, `app.part2.js.gz`, `app.part3.js.gz` and `styles.css.gz`. Readable source files are included in the source ZIP in the project assets.
 
 ## Main screens and working features
 
@@ -38,7 +38,7 @@ The site loads `app.js.gz` and `styles.css.gz`; readable, uncompressed source fi
 
 ## Database structure
 
-The initial sample records are based on `Database/SkillTrack_Database.xlsx`:
+The starter records are based on `Database/SkillTrack_Database.xlsx`:
 
 1. `Trainees`
 2. `EmploymentUpdates`
@@ -53,7 +53,7 @@ The same `Trainee_ID` links a trainee's registration to their updates, follow-up
 - Records do **not** sync across devices or users. There is no login/authentication or shared backend in this version.
 - Follow-up reminders are not sent automatically.
 - The app does not contact or authenticate employers. Verification is a manual record of confirmation received outside the app.
-- Dashboard metrics are recalculated from data stored in the current browser.
+- Dashboard metrics are recalculated from the data stored in the current browser.
 - Starter records are fictional. Contact-number and employer-contact placeholders from the source workbook are intentionally left blank.
 - The Figma prototype and website are separate deliverables; this web app is not a live Figma-to-database integration.
 
