@@ -29,10 +29,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          name: skilltrack-pages-${{ github.run_id }}
           path: .
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: skilltrack-pages-${{ github.run_id }}
