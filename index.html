@@ -39,6 +39,11 @@
 <main class="main" id="main"></main>
 </div>
 <div id="modal-root"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.SKILLTRACK_SUPABASE_URL="https://jsqphjxbdarrpsirmpfj.supabase.co";
+window.SKILLTRACK_SUPABASE_KEY="sb_publishable__jIhAhZkV6RY0EIhPIxelQ_wowGWV8V";
+</script>
 <script>
 (function(){
 "use strict";
@@ -101,13 +106,13 @@ return pageHeader("Register a new trainee","Create a consent-based profile to tr
 }
 
 function studentLoginPage(){
-return '<section class="student-shell"><div class="student-card card"><div class="brand" style="padding:0;color:var(--navy)"><span class="brand-mark">ST</span><span class="brand-name">SkillTrack</span></div><p class="eyebrow" style="color:var(--muted);margin:12px 0 0">STUDENT PORTAL</p><h1 class="page-title" style="margin-top:12px">Student login</h1><p class="page-subtitle">Sign in with the unique ID provided by your training institute.</p><form id="student-login-form" class="student-form"><div class="field"><label>STUDENT ID</label><input name="studentId" required placeholder="Example: ST-2026-001" autocomplete="username"></div><div class="field"><label>PASSWORD</label><input name="password" type="password" required placeholder="Enter your password" autocomplete="current-password"></div><button class="btn primary" type="submit">Login to Student Portal</button></form><div class="info-box" style="margin-top:18px"><strong>Demo access</strong><br>Student ID: ST-2026-001<br>Password: STUDENT123<br><span class="student-note">This is demonstration access only. Do not use real personal information or passwords.</span></div><p class="student-note" style="margin-top:16px">Need login credentials? Contact your training institute or programme administrator.</p><button class="link-btn" data-action="student-back">← Back to admin dashboard</button></div></section>';
+return '<section class="student-shell"><div class="student-card card"><div class="brand" style="padding:0;color:var(--navy)"><span class="brand-mark">ST</span><span class="brand-name">SkillTrack</span></div><p class="eyebrow" style="color:var(--muted);margin:12px 0 0">STUDENT PORTAL</p><h1 class="page-title" style="margin-top:12px">Student login</h1><p class="page-subtitle">Sign in with the unique ID provided by your training institute.</p><form id="student-login-form" class="student-form"><div class="field"><label>REGISTERED EMAIL</label><input name="studentId" type="email" required placeholder="name@example.com" autocomplete="username"></div><div class="field"><label>PASSWORD</label><input name="password" type="password" required placeholder="Enter your password" autocomplete="current-password"></div><button class="btn primary" type="submit">Login to Student Portal</button></form><div class="info-box" style="margin-top:18px"><strong>Demo access</strong><br>Sign in using the registered email and password provided by your training institute.</div><p class="student-note" style="margin-top:16px">Need login credentials? Contact your training institute or programme administrator.</p><button class="link-btn" data-action="student-back">← Back to admin dashboard</button></div></section>';
 }
 function studentDashboardPage(){
 var t=state.trainees.find(function(x){return x.id===studentId;});
 if(!t){studentId="";page="student-login";return studentLoginPage();}
 var follows=state.followups.filter(function(f){return f.traineeId===t.id;}).sort(function(a,b){return a.due.localeCompare(b.due);});
-return '<section class="student-shell"><div class="student-top"><div><div class="brand" style="padding:0;color:var(--navy)"><span class="brand-mark">ST</span><span class="brand-name">SkillTrack</span></div><p class="page-subtitle">STUDENT PORTAL · '+esc(t.id)+'</p></div><button class="btn" data-action="student-logout">Log out</button></div><div class="student-welcome"><div class="eyebrow">YOUR EMPLOYMENT JOURNEY</div><h1 style="font-size:23px;margin:10px 0 0">Welcome, '+esc(t.name)+'</h1><p>Keep your employment information up to date after completing your training.</p></div><div class="student-kpis"><div class="student-kpi"><span class="stat-label">COURSE</span><strong style="font-size:14px">'+esc(t.course)+'</strong></div><div class="student-kpi"><span class="stat-label">EMPLOYMENT STATUS</span><strong style="font-size:14px">'+esc(t.status)+'</strong></div><div class="student-kpi"><span class="stat-label">TRAINING CENTRE</span><strong style="font-size:14px">'+esc(t.centre)+'</strong></div></div><section class="card student-card"><h2 class="card-title">Update your employment status</h2><p class="card-sub">Submit your latest information for your programme administrator to review.</p><form id="student-update-form" class="student-form"><div class="field"><label>EMPLOYMENT STATUS</label><select name="status">'+["Employed","Seeking job","Further training","Awaiting update"].map(function(x){return '<option '+(t.status===x?'selected':'')+'>'+x+'</option>';}).join("")+'</select></div><div class="field"><label>COMPANY NAME</label><input name="company" value="'+esc(t.company)+'" placeholder="Enter company name"></div><div class="field"><label>JOB ROLE</label><input name="role" value="'+esc(t.role)+'" placeholder="Enter your job role"></div><div class="field"><label>MONTHLY SALARY (₹)</label><input name="salary" type="number" min="0" value="'+esc(t.salary)+'" placeholder="Enter monthly salary"></div><div class="field"><label>IS THIS JOB RELATED TO YOUR TRAINING?</label><select name="relevant"><option value="">Select</option><option '+(t.relevant==="Yes"?'selected':'')+'>Yes</option><option '+(t.relevant==="No"?'selected':'')+'>No</option></select></div><button class="btn primary" type="submit">Submit employment update</button></form><p class="student-note">Your submitted update is saved in this demo website. In a live system, it should be securely sent to your training institute for review.</p></section><section class="card student-card" style="margin-top:16px"><h2 class="card-title">Your follow-up schedule</h2>'+ (follows.length?follows.map(function(x){return '<div class="follow-item"><div><strong>'+x.months+'-month follow-up</strong><p>Due: '+date(x.due)+'</p></div>'+badge(x.status)+'</div>';}).join(""):'<p class="student-note">No follow-ups scheduled yet.</p>')+'</section></section>';
+return '<section class="student-shell"><div class="student-top"><div><div class="brand" style="padding:0;color:var(--navy)"><span class="brand-mark">ST</span><span class="brand-name">SkillTrack</span></div><p class="page-subtitle">STUDENT PORTAL · '+esc(t.id)+'</p></div><button class="btn" data-action="student-logout">Log out</button></div><div class="student-welcome"><div class="eyebrow">YOUR EMPLOYMENT JOURNEY</div><h1 style="font-size:23px;margin:10px 0 0">Welcome, '+esc(t.name)+'</h1><p>Keep your employment information up to date after completing your training.</p></div><div class="student-kpis"><div class="student-kpi"><span class="stat-label">COURSE</span><strong style="font-size:14px">'+esc(t.course)+'</strong></div><div class="student-kpi"><span class="stat-label">EMPLOYMENT STATUS</span><strong style="font-size:14px">'+esc(t.status)+'</strong></div><div class="student-kpi"><span class="stat-label">TRAINING CENTRE</span><strong style="font-size:14px">'+esc(t.centre)+'</strong></div></div><section class="card student-card"><h2 class="card-title">Update your employment status</h2><p class="card-sub">Submit your latest information for your programme administrator to review.</p><form id="student-update-form" class="student-form"><div class="field"><label>EMPLOYMENT STATUS</label><select name="status">'+["Employed","Seeking job","Further training","Awaiting update"].map(function(x){return '<option '+(t.status===x?'selected':'')+'>'+x+'</option>';}).join("")+'</select></div><div class="field"><label>COMPANY NAME</label><input name="company" value="'+esc(t.company)+'" placeholder="Enter company name"></div><div class="field"><label>JOB ROLE</label><input name="role" value="'+esc(t.role)+'" placeholder="Enter your job role"></div><div class="field"><label>MONTHLY SALARY (₹)</label><input name="salary" type="number" min="0" value="'+esc(t.salary)+'" placeholder="Enter monthly salary"></div><div class="field"><label>IS THIS JOB RELATED TO YOUR TRAINING?</label><select name="relevant"><option value="">Select</option><option '+(t.relevant==="Yes"?'selected':'')+'>Yes</option><option '+(t.relevant==="No"?'selected':'')+'>No</option></select></div><button class="btn primary" type="submit">Submit employment update</button></form><p class="student-note">Your update is submitted securely to your training institute for review.</p></section><section class="card student-card" style="margin-top:16px"><h2 class="card-title">Your follow-up schedule</h2>'+ (follows.length?follows.map(function(x){return '<div class="follow-item"><div><strong>'+x.months+'-month follow-up</strong><p>Due: '+date(x.due)+'</p></div>'+badge(x.status)+'</div>';}).join(""):'<p class="student-note">No follow-ups scheduled yet.</p>')+'</section></section>';
 }
 
 
@@ -156,6 +161,43 @@ if(e.target.id==="register-form"){e.preventDefault();var fd=new FormData(e.targe
 if(e.target.id==="employment-form"){e.preventDefault();var fd2=new FormData(e.target),t2=state.trainees.find(function(x){return x.id===fd2.get("id");});if(t2){t2.status=fd2.get("status");t2.company=fd2.get("company").trim();t2.role=fd2.get("role").trim();t2.salary=fd2.get("salary")?Number(fd2.get("salary")):"";t2.phone=fd2.get("phone").trim();t2.email=fd2.get("email").trim();t2.relevant=fd2.get("relevant")||"Unknown";t2.updated=new Date().toISOString().slice(0,10);save();render();toast("Employment update saved.");}}
 });
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-page]");if(b){page=b.getAttribute("data-page");traineeQuery="";render();window.scrollTo(0,0);}});
+
+/* Supabase authentication bridge */
+var sbClient=window.supabase.createClient(window.SKILLTRACK_SUPABASE_URL,window.SKILLTRACK_SUPABASE_KEY);
+async function sbLoadAdmin(){
+ var a=await sbClient.from("trainees").select("*").order("created_at",{ascending:false}); if(a.error)throw a.error;
+ var f=await sbClient.from("follow_ups").select("*").order("due_date"); if(f.error)throw f.error;
+ state.trainees=(a.data||[]).map(function(t){return {id:t.trainee_id,name:t.full_name,course:t.course,centre:t.training_centre,date:t.certification_date,phone:t.phone||"",email:t.email||"",consent:t.consent_given,status:t.employment_status,company:t.company_name||"",role:t.job_role||"",salary:t.monthly_salary||"",relevant:t.job_related_to_training||"",verified:t.verification_status,updated:t.last_updated||""};});
+ state.followups=(f.data||[]).map(function(x){return {id:x.follow_up_id,traineeId:x.trainee_id,months:parseInt(x.due_month,10)||3,due:x.due_date,status:x.follow_up_status};});
+}
+async function sbLoadStudent(user){
+ var q=await sbClient.from("trainees").select("*").eq("auth_user_id",user.id).single();if(q.error)throw q.error;var t=q.data;
+ state.trainees=[{id:t.trainee_id,name:t.full_name,course:t.course,centre:t.training_centre,date:t.certification_date,phone:t.phone||"",email:t.email||"",consent:t.consent_given,status:t.employment_status,company:t.company_name||"",role:t.job_role||"",salary:t.monthly_salary||"",relevant:t.job_related_to_training||"",verified:t.verification_status,updated:t.last_updated||""}];
+ var f=await sbClient.from("follow_ups").select("*").eq("trainee_id",t.trainee_id).order("due_date");if(f.error)throw f.error;
+ state.followups=(f.data||[]).map(function(x){return {id:x.follow_up_id,traineeId:x.trainee_id,months:parseInt(x.due_month,10)||3,due:x.due_date,status:x.follow_up_status};});studentId=t.trainee_id;
+}
+document.addEventListener("submit",async function(e){
+ var form=e.target;if(["admin-login-form","admin-register-form","student-login-form","student-update-form"].indexOf(form.id)<0)return;
+ e.preventDefault();e.stopImmediatePropagation();var d=new FormData(form);
+ try{
+  if(form.id==="admin-login-form"){
+   var x=await sbClient.auth.signInWithPassword({email:String(d.get("email")).trim(),password:String(d.get("password"))});if(x.error)throw x.error;
+   var p=await sbClient.from("profiles").select("role").eq("id",x.data.user.id).single();if(p.error||!p.data||p.data.role!=="admin"){await sbClient.auth.signOut();throw new Error("This account is not an authorised administrator.");}
+   await sbLoadAdmin();page="overview";render();toast("Admin login successful.");
+  }else if(form.id==="admin-register-form"){
+   var r=await sbClient.functions.invoke("register-first-admin",{body:{name:String(d.get("name")).trim(),email:String(d.get("email")).trim(),password:String(d.get("password")),setupCode:String(d.get("setupCode"))}});
+   if(r.error)throw r.error;if(r.data&&r.data.error)throw new Error(r.data.error);page="admin-login";render();toast("Admin registered. Please sign in.");
+  }else if(form.id==="student-login-form"){
+   var x2=await sbClient.auth.signInWithPassword({email:String(d.get("studentId")).trim(),password:String(d.get("password"))});if(x2.error)throw x2.error;
+   var p2=await sbClient.from("profiles").select("role").eq("id",x2.data.user.id).single();if(p2.error||!p2.data||p2.data.role!=="student"){await sbClient.auth.signOut();throw new Error("This account is not an authorised student.");}
+   await sbLoadStudent(x2.data.user);page="student-dashboard";render();toast("Student login successful.");
+  }else{
+   var y=await sbClient.rpc("submit_student_employment_update",{p_employment_status:d.get("status"),p_company_name:String(d.get("company")||"").trim()||null,p_job_role:String(d.get("role")||"").trim()||null,p_monthly_salary:d.get("salary")?Number(d.get("salary")):null,p_job_related_to_training:d.get("relevant")||null,p_notes:null});
+   if(y.error)throw y.error;var u=await sbClient.auth.getUser();await sbLoadStudent(u.data.user);page="student-dashboard";render();toast("Employment update submitted securely.");
+  }
+ }catch(err){toast(err.message||"Supabase request failed.");}
+},true);
+
 render();
 })();
 </script>
