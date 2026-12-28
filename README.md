@@ -1,79 +1,76 @@
-# SkillTrack — Employment Outcome Tracking
+# SkillTrack – Employment Outcome Tracking System
 
-**Team Newton · Problem Statement P54 · Working Web MVP v1.0**
+**Team Newton | Problem Statement P54 | Browser-Based Web Prototype**
 
-SkillTrack is a browser-based minimum viable prototype for following trainees after certification and recording employment outcomes, follow-ups and employer-verification status.
+SkillTrack is a web-based prototype designed to help skill-development programme administrators track trainees after course completion. It helps organise trainee details, employment updates, follow-ups and verification status so that programme outcomes can be reviewed beyond certificate distribution.
 
-## Live website
+## Live project
 
-**[Open SkillTrack](https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/)**
+- **Website:** https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
+- **Source code:** https://github.com/karthickp16/SkillTrack-Employment-Outcome-Tracking
 
-The public website is deployed with GitHub Pages. No sign-in is required for the fictional demo dataset.
+The website is deployed using **GitHub Pages**. It opens directly in the browser and does not require a login for the demonstration.
+
+## Technologies used
+
+- **HTML** – page structure
+- **CSS** – layout and styling
+- **JavaScript** – application logic and interactions
+- **Browser LocalStorage** – stores prototype data locally in the browser
+- **GitHub Pages** – hosts the live website
+- **GitHub** – source-code management and version history
+
+## Main features in the current prototype
+
+1. **Overview Dashboard** – displays trainee and employment summary information.
+2. **Trainee Management** – view and manage trainee records.
+3. **Trainee Registration** – add a trainee and generate a unique trainee ID.
+4. **Trainee Profile** – view individual trainee information and recorded updates.
+5. **Employment Tracking** – record employment status and related job details.
+6. **Follow-up Tracking** – organise three-month and six-month follow-up records.
+7. **Verification Tracking** – record the current employer-verification status.
+8. **Impact Dashboard** – presents summary indicators calculated from the available records.
+
+## How the system works
+
+1. A trainee is registered and receives a unique ID.
+2. The trainee's employment information is recorded and updated.
+3. Follow-ups are planned to review the trainee's progress after certification.
+4. Verification status is recorded when confirmation is obtained.
+5. The dashboard summarises the information available in the system.
+
+## Current implementation and limitations
+
+- This is a **front-end demonstration prototype**.
+- Data entered in the website is stored in the browser's LocalStorage.
+- Data is local to the browser and does not automatically sync across devices or between users.
+- The current website does not have a shared cloud database or user authentication.
+- Follow-up records can be managed in the website, but automatic SMS, email or WhatsApp reminders are not implemented.
+- Employer verification status is recorded manually after confirmation; the website does not directly contact or authenticate employers.
+- The sample records used for demonstration are fictional.
+
+**Privacy note:** Do not enter real trainee, employer or other personal information into the public demonstration website.
+
+## Future enhancements
+
+Possible future improvements include secure cloud database integration, authorised multi-user access, automated follow-up notifications, direct employer-verification workflows and expanded analytics.
 
 ## Run locally
 
-No package installation or build step is needed.
-
 1. Clone or download this repository.
-2. Open a terminal in the project folder and run:
+2. Open the project folder in a terminal.
+3. Start a local server:
 
    ```bash
    python -m http.server 8080
    ```
 
-3. Visit `http://localhost:8080`.
-
-The deployed entry page contains a compressed application bundle and loads it in the browser. The GitHub Pages build is handled by `.github/workflows/deploy.yml`.
-
-## Main screens and working features
-
-- **Admin Dashboard:** employment counts, placement indicator, verification count, follow-up overview, recent updates and programme metrics.
-- **Trainee Management:** list, search, filter and open trainee profiles.
-- **Follow-up Tracker:** review three- and six-month tasks, due dates, consent state and completion status.
-- **Employer Verification:** record pending, verified or unable-to-confirm status.
-- **Impact Analytics:** calculate placement rate, average reported salary, verification coverage and job relevance.
-- **Register Trainee:** create a trainee record with a generated unique ID and planned follow-ups.
-- **Trainee Profile & Update:** review profile/history and add employment updates, follow-ups and verification records.
-- **Data export:** download a JSON backup and export employment updates as CSV.
-
-## Database structure
-
-The starter records are based on `Database/SkillTrack_Database.xlsx`:
-
-1. `Trainees`
-2. `EmploymentUpdates`
-3. `FollowUps`
-4. `EmployerVerification`
-
-The same `Trainee_ID` links a trainee's registration to their updates, follow-ups and verification records.
-
-## Current implementation status and limits
-
-- Version 1.0 is a working browser MVP. New changes are saved in that browser's `localStorage`.
-- Records do **not** sync across devices or users. There is no login/authentication or shared backend in this version.
-- Follow-up reminders are not automatically sent.
-- The app does not contact or authenticate employers. Verification is a manual record of confirmation received outside the app.
-- Dashboard metrics are recalculated from the data stored in the current browser.
-- Starter records are fictional. Contact-number and employer-contact fields are left blank.
-- The Figma prototype, website and Excel workbook are separate deliverables; the website is not connected to Figma or the Excel file.
-
-Do not enter real trainee or employer personal information into this public demo. Before using real data, implement authentication, role-based access, row-level security, audit logs, retention controls and an approved consent/privacy process.
-
-## Backend integration — next step
-
-A role-based relational schema is provided at [`supabase/schema.sql`](supabase/schema.sql), with server-side Edge Functions for first-admin registration and admin-only student provisioning under [`supabase/functions`](supabase/functions). See [`Documentation/SUPABASE_SETUP.md`](Documentation/SUPABASE_SETUP.md) for deployment instructions. These backend files have **not** been deployed to a live Supabase project, and the website frontend is not yet connected to Supabase. Never put a Supabase service-role key or bootstrap secret in browser code.
-
-## Figma reference
-
-[SkillTrack — Employment Outcomes Prototype](https://www.figma.com/design/rYKhJJhyuxVWsArUqXoWc2/)
-
-## Documentation
-
-- [MVP implementation notes](Documentation/MVP_IMPLEMENTATION.md)
-- [Supabase setup guide](Documentation/SUPABASE_SETUP.md)
-- [Project overview](Documentation/PROJECT_OVERVIEW.md)
-- [Presentation outline](Documentation/PRESENTATION_OUTLINE.md)
+4. Open http://localhost:8080 in your browser.
 
 ## Deployment
 
-GitHub Pages is configured to use **GitHub Actions**. Each push to `main` runs the deployment workflow. See [workflow runs](https://github.com/karthickp16/SkillTrack-Employment-Outcome-Tracking/actions/workflows/deploy.yml) for deployment status.
+The live website is hosted through GitHub Pages. The repository includes a GitHub Actions deployment workflow.
+
+## Team
+
+**Team Newton** – SkillTrack Employment Outcome Tracking System.
