@@ -194,7 +194,7 @@ document.addEventListener("submit",async function(e){
    var p=await sbClient.from("profiles").select("role").eq("id",x.data.user.id).single();if(p.error||!p.data||p.data.role!=="admin"){await sbClient.auth.signOut();throw new Error("This account is not an authorised administrator.");}
    await sbLoadAdmin();page="overview";render();toast("Admin login successful.");
   }else if(form.id==="admin-register-form"){
-   var r=await sbClient.functions.invoke("register-first-admin",{body:{name:String(d.get("name")).trim(),email:String(d.get("email")).trim(),password:String(d.get("password")),setupCode:String(d.get("setupCode"))}});
+   var r=await sbClient.functions.invoke("register-first-admin",{body:{fullName:String(d.get("name")).trim(),email:String(d.get("email")).trim(),password:String(d.get("password")),setupCode:String(d.get("setupCode"))}});
    if(r.error)throw r.error;if(r.data&&r.data.error)throw new Error(r.data.error);page="admin-login";render();toast("Admin registered. Please sign in.");
   }else if(form.id==="student-login-form"){
    var x2=await sbClient.auth.signInWithPassword({email:String(d.get("studentId")).trim(),password:String(d.get("password"))});if(x2.error)throw x2.error;
