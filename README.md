@@ -61,7 +61,7 @@ Do not enter real trainee or employer personal information into this public demo
 
 ## Backend integration — next step
 
-A starter relational schema is provided at [`supabase/schema.sql`](supabase/schema.sql). See [`Documentation/SUPABASE_SETUP.md`](Documentation/SUPABASE_SETUP.md) for setup instructions. The schema has **not** been applied to a live Supabase project, and this version does not connect to Supabase. Never put a Supabase service-role key in browser code.
+A role-based relational schema is provided at [`supabase/schema.sql`](supabase/schema.sql), with server-side Edge Functions for first-admin registration and admin-only student provisioning under [`supabase/functions`](supabase/functions). See [`Documentation/SUPABASE_SETUP.md`](Documentation/SUPABASE_SETUP.md) for deployment instructions. These backend files have **not** been deployed to a live Supabase project, and the website frontend is not yet connected to Supabase. Never put a Supabase service-role key or bootstrap secret in browser code.
 
 ## Figma reference
 
