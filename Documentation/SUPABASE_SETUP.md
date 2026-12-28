@@ -1,48 +1,57 @@
 # SkillTrack — Supabase backend setup
 
-This repository now contains a secure-schema starting point. A Supabase project is still required before authentication and shared data can run.
+The repository now includes a role-based database schema and two server-side Edge Functions. A Supabase project is still required before the website can authenticate users or store shared records.
 
 ## 1. Create the Supabase project
 1. Open https://supabase.com/dashboard and create a project named SkillTrack.
-2. Save the database password privately; do not paste it into GitHub or ChatGPT.
+2. Save the database password privately.
 3. Wait until the project is ready.
 
 ## 2. Apply the database schema
-1. Open **SQL Editor** in the Supabase dashboard.
-2. Open `supabase/schema.sql` in this repository.
-3. Paste the complete SQL into a new query and run it.
-4. Confirm that these tables exist: `profiles`, `trainees`, `employment_updates`, `follow_ups`, `employer_verifications`.
+1. Open **SQL Editor** in Supabase.
+2. Open `supabase/schema.sql` from this repository.
+3. Run the complete SQL in a NEW project.
+4. Confirm these tables exist: `profiles`, `trainees`, `employment_updates`, `follow_ups`, `employer_verifications`.
 
-The script is intended for a NEW project. Do not run it over an existing production database without a reviewed migration and backup.
+This script is intended for a new project. Do not run it over an existing database without a reviewed migration and backup.
 
-## 3. Configure authentication
-- In Authentication settings, disable public sign-ups once account provisioning is handled by the trusted Edge Functions.
-- Configure the allowed site URL to the GitHub Pages URL: https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
-- Configure email delivery and redirect URLs before inviting students.
-- Use email/password or email-invite authentication with a verified email workflow.
+## 3. Deploy the server-side functions
+Install the Supabase CLI, sign in, and link the local repository to your project:
 
-## 4. Required server-side functions
-The browser must never receive the Supabase service-role key or the one-time admin setup code. The intended server-side operations are:
-- `register-first-admin`: accepts the one-time bootstrap secret, checks the database atomically using `claim_first_admin`, and creates the first admin only.
-- `create-student`: verifies the caller is an admin, provisions the student's Auth account, and links it to a trainee record.
-These functions must run as Supabase Edge Functions with secrets configured in the Supabase dashboard. Never implement these operations in public browser JavaScript.
+```bash
+supabase login
+supabase link --project-ref YOUR_PROJECT_REF
+supabase functions deploy register-first-admin
+supabase functions deploy create-student
+```
 
-## 5. Client configuration
-The frontend may use only:
-- Project URL
-- Publishable key (or legacy anon key)
+Set the one-time bootstrap code as a server-side secret. Choose a long, random value and keep it private:
 
-These are public client configuration values. Access is secured by Supabase Auth and Row Level Security, not by hiding the publishable key. Never use the service-role/secret key in `index.html`, GitHub Pages, or any client bundle.
+```bash
+supabase secrets set SKILLTRACK_ADMIN_SETUP_CODE="YOUR_LONG_RANDOM_SETUP_CODE"
+```
 
-## 6. Before calling it complete
-The current website still uses LocalStorage and the login screens are UI-only until the frontend integration and Edge Functions are deployed. After configuration, test:
-- First admin registration succeeds exactly once.
-- Later admin registrations are rejected.
-- Admin can create and manage trainees.
-- Student cannot self-register, view another student's record, or change role.
-- Student can submit only their own employment update.
-- Admin-only follow-up, verification, exports and analytics work.
-- Logout and expired sessions return to login.
-- No private key or bootstrap secret appears in the built website or repository.
+Supabase supplies the project URL and service-role key to Edge Functions as environment variables. If your project environment does not expose them automatically, set them as function secrets in the dashboard. Never place the service-role key or bootstrap code in browser JavaScript, GitHub Pages, or a public repository.
 
-Use fictional test records until access controls and consent/privacy procedures are approved.
+## 4. Configure authentication
+- Disable public sign-ups. Accounts are provisioned by the trusted Edge Functions.
+- Set the Site URL to https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
+- Add the GitHub Pages URL to allowed redirect URLs.
+- Configure email delivery so student invitations can be delivered.
+- The first administrator registers once through the `register-first-admin` function. Later attempts are rejected by the database's atomic first-admin claim.
+- Administrators create students through `create-student`; the student receives an invitation email.
+
+## 5. Frontend connection still required
+The current `index.html` has not yet been wired to Supabase. To complete that work, the website needs the project's **Project URL** and **publishable key** (or legacy anon key). These are public client configuration values; RLS protects the data. Do not share or expose the service-role key.
+
+## 6. Security model in the schema
+- Profiles have an admin/student role. Browser users cannot self-assign a role.
+- Admins can manage trainee, follow-up and verification records.
+- Students can read only their own trainee profile and follow-up records.
+- Students can submit employment updates through a database function that checks their linked account and consent.
+- Row Level Security is enabled on all application tables.
+
+## 7. Verify before real data
+Test first-admin registration exactly once, admin sign-in, student invitation, role restrictions, cross-student isolation, consent checks, updates, exports, logout and expired sessions using fictional records. The Edge Functions and SQL must be deployed before any of these server-side flows can work. The current browser demo still uses LocalStorage until frontend integration is completed.
+
+Use real trainee information only after the project owner has approved consent, privacy, retention, correction and deletion procedures.
