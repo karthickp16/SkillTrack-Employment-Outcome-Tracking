@@ -74,3 +74,22 @@ The live website is hosted through GitHub Pages. The repository includes a GitHu
 ## Team
 
 **Team Newton** – SkillTrack Employment Outcome Tracking System.
+
+
+## Shared demo data (Google Sheets)
+
+The demo frontend can sync trainee and follow-up records across visitors using the Google Apps Script backend in `google-apps-script/Code.gs`.
+
+### One-time setup
+
+1. Open [Google Apps Script](https://script.google.com/) while signed in to the Google account that will own the demo database.
+2. Create a new project and replace the editor contents with `google-apps-script/Code.gs` from this repository.
+3. Run `setupSkillTrackDatabase` once and approve the requested Google Sheets permissions. In the execution log, open the created **SkillTrack Shared Demo Database** spreadsheet.
+4. In Apps Script, choose **Deploy → New deployment → Web app**.
+5. Set **Execute as** to **Me** and **Who has access** to **Anyone**, then deploy and copy the Web app URL ending in `/exec`.
+6. Open `index.html` in this repository and replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in the `API_URL` variable with that URL. Commit the change and wait for GitHub Pages to redeploy.
+7. Open the live site in two different browsers/devices. Add or update a demo trainee in one; the other should receive shared changes on its next refresh (approximately 10 seconds).
+
+### Important demo limitation
+
+This Apps Script endpoint is intentionally a simple shared store for a classroom demonstration. Anyone who can access the public web app endpoint can read and overwrite its demo data. **Use fictional/sample data only. Do not enter real trainee names, phone numbers, email addresses, salaries, or other personal information.** The current common student password is demo-only and is not authentication. Do not use this setup for production or confidential records.
