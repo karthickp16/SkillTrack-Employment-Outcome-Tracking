@@ -1,65 +1,79 @@
 # SkillTrack – Employment Outcome Tracking System
 
-**Team Newton | Problem Statement P54 | Browser-Based Web Prototype**
+**Team Newton | Problem Statement P54 | Web-Based Prototype**
 
-SkillTrack is a web-based prototype designed to help skill-development programme administrators track trainees after course completion. It helps organise trainee details, employment updates, follow-ups and verification status so that programme outcomes can be reviewed beyond certificate distribution.
+SkillTrack is a web-based employment outcome tracking system designed to help skill-development programme administrators follow trainees after they complete their training. It brings trainee registration, employment updates, follow-up records, employer-verification status and impact summaries together in one place.
 
 ## Live project
 
 - **Website:** https://karthickp16.github.io/SkillTrack-Employment-Outcome-Tracking/
 - **Source code:** https://github.com/karthickp16/SkillTrack-Employment-Outcome-Tracking
 
-The website is deployed using **GitHub Pages**. It opens directly in the browser and does not require a login for the demonstration.
+The website is hosted using GitHub Pages and can be opened in a web browser.
 
 ## Technologies used
 
 - **HTML** – page structure
 - **CSS** – layout and styling
-- **JavaScript** – application logic and interactions
-- **Browser LocalStorage** – stores prototype data locally in the browser
-- **GitHub Pages** – hosts the live website
-- **GitHub** – source-code management and version history
+- **JavaScript** – application logic, form handling and dashboard updates
+- **Google Sheets** – shared demonstration data storage
+- **Google Apps Script** – connects the website to the shared Google Sheets data
+- **GitHub and GitHub Pages** – source-code management and website hosting
 
-## Main features in the current prototype
+## Features in the current website
 
-1. **Overview Dashboard** – displays trainee and employment summary information.
-2. **Trainee Management** – view and manage trainee records.
-3. **Trainee Registration** – add a trainee and generate a unique trainee ID.
-4. **Trainee Profile** – view individual trainee information and recorded updates.
-5. **Employment Tracking** – record employment status and related job details.
-6. **Follow-up Tracking** – organise three-month and six-month follow-up records.
-7. **Verification Tracking** – record the current employer-verification status.
-8. **Impact Dashboard** – presents summary indicators calculated from the available records.
+1. **Overview Dashboard** – shows trainee totals, employment outcomes, follow-up progress and verification summaries.
+2. **Trainee Registration** – registers a trainee and automatically generates a unique trainee ID.
+3. **Fixed Training Centre Dropdown** – provides these centre options: Bengaluru North, Bengaluru South, Mysuru, Mangaluru, Hubballi, Belagavi, Tumakuru, Hassan, Davanagere and Kalaburagi.
+4. **Trainee Management** – search and filter trainee records by name, ID, employment status and training centre; view or delete a trainee record.
+5. **Trainee Profile** – displays the trainee's course, training centre, certification date, contact details and follow-up schedule.
+6. **Employment Tracking** – records employment status, company name, job role, monthly salary and whether the job is related to the training.
+7. **Follow-up Tracker** – manages three-month and six-month check-ins and records their completion status.
+8. **Employer Verification** – uses a selection control to record one of three statuses: Pending, Verified or Unable to confirm.
+9. **Student Portal** – allows a trainee to sign in using their unique ID and the shared demonstration password, view their information and submit employment updates.
+10. **Impact Analytics** – displays placement rate, average monthly wage, verification coverage, follow-up completion and course-wise outcomes.
+11. **Data Export** – allows administrators to export trainee records as CSV or download a JSON backup.
 
 ## How the system works
 
-1. A trainee is registered and receives a unique ID.
-2. The trainee's employment information is recorded and updated.
-3. Follow-ups are planned to review the trainee's progress after certification.
-4. Verification status is recorded when confirmation is obtained.
-5. The dashboard summarises the information available in the system.
+1. The administrator registers a trainee and selects a training centre from the fixed list.
+2. SkillTrack generates a unique trainee ID and creates three-month and six-month follow-up records.
+3. Employment information can be updated by the administrator or submitted through the Student Portal.
+4. The administrator records the employer-verification status after receiving confirmation outside the website.
+5. Dashboard and impact analytics summarise the records available in the system.
+6. Trainee records and their associated follow-up records can be deleted by the administrator.
 
-## Current implementation and limitations
+## Shared demo data setup
 
-- This is a **front-end demonstration prototype**.
-- Data entered in the website is stored in the browser's LocalStorage.
-- Data is local to the browser and does not automatically sync across devices or between users.
-- The current website does not have a shared cloud database or user authentication.
-- Follow-up records can be managed in the website, but automatic SMS, email or WhatsApp reminders are not implemented.
-- Employer verification status is recorded manually after confirmation; the website does not directly contact or authenticate employers.
-- The sample records used for demonstration are fictional.
+The website is connected to a Google Apps Script web app, which stores shared demonstration data in Google Sheets. The Apps Script source is available at `google-apps-script/Code.gs`.
 
-**Privacy note:** Do not enter real trainee, employer or other personal information into the public demonstration website.
+The deployed website already contains the configured Apps Script web app URL in `index.html`. To configure your own copy:
 
-## Future enhancements
+1. Open [Google Apps Script](https://script.google.com/) and create a project.
+2. Copy the contents of `google-apps-script/Code.gs` into the Apps Script editor.
+3. Run `setupSkillTrackDatabase` once and approve the required permissions.
+4. Deploy the project as a Web App. Set **Execute as** to **Me** and access to **Anyone** for this demonstration.
+5. Copy the deployed web app URL ending in `/exec`.
+6. Replace the `API_URL` value in `index.html` with your own URL, then commit the change and redeploy the website through GitHub Pages.
 
-Possible future improvements include secure cloud database integration, authorised multi-user access, automated follow-up notifications, direct employer-verification workflows and expanded analytics.
+## Important limitations and privacy
+
+- This is an academic demonstration prototype, not a production-ready employment or government information system.
+- The shared Apps Script endpoint is publicly accessible. Anyone who has the endpoint may be able to read or overwrite the demonstration data.
+- The current implementation sends the full application state when saving. Simultaneous edits from different users may overwrite one another; it should not be treated as a reliable multi-user database.
+- The common Student Portal password is for demonstration only. It is not secure authentication, and the website does not provide individual password management.
+- Employer verification is a manual status record. The system does not directly contact employers or verify information against employer or government databases.
+- Follow-up dates and records are managed in the website. Automatic SMS, WhatsApp or email reminders are not implemented.
+- Dashboard statistics depend on the information entered and should not be treated as independently verified placement outcomes.
+- All sample trainee and employment records are fictional.
+
+**Privacy warning:** Use fictional demonstration data only. Do not enter real trainee names, phone numbers, email addresses, salaries or other personal or confidential information.
 
 ## Run locally
 
 1. Clone or download this repository.
-2. Open the project folder in a terminal.
-3. Start a local server:
+2. Open a terminal in the project folder.
+3. Run:
 
    ```bash
    python -m http.server 8080
@@ -69,27 +83,8 @@ Possible future improvements include secure cloud database integration, authoris
 
 ## Deployment
 
-The live website is hosted through GitHub Pages. The repository includes a GitHub Actions deployment workflow.
+The website is hosted through GitHub Pages. Updates pushed to the configured deployment branch are published through the repository's GitHub Pages workflow.
 
 ## Team
 
 **Team Newton** – SkillTrack Employment Outcome Tracking System.
-
-
-## Shared demo data (Google Sheets)
-
-The demo frontend can sync trainee and follow-up records across visitors using the Google Apps Script backend in `google-apps-script/Code.gs`.
-
-### One-time setup
-
-1. Open [Google Apps Script](https://script.google.com/) while signed in to the Google account that will own the demo database.
-2. Create a new project and replace the editor contents with `google-apps-script/Code.gs` from this repository.
-3. Run `setupSkillTrackDatabase` once and approve the requested Google Sheets permissions. In the execution log, open the created **SkillTrack Shared Demo Database** spreadsheet.
-4. In Apps Script, choose **Deploy → New deployment → Web app**.
-5. Set **Execute as** to **Me** and **Who has access** to **Anyone**, then deploy and copy the Web app URL ending in `/exec`.
-6. Open `index.html` in this repository and replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in the `API_URL` variable with that URL. Commit the change and wait for GitHub Pages to redeploy.
-7. Open the live site in two different browsers/devices. Add or update a demo trainee in one; the other should receive shared changes on its next refresh (approximately 10 seconds).
-
-### Important demo limitation
-
-This Apps Script endpoint is intentionally a simple shared store for a classroom demonstration. Anyone who can access the public web app endpoint can read and overwrite its demo data. **Use fictional/sample data only. Do not enter real trainee names, phone numbers, email addresses, salaries, or other personal information.** The current common student password is demo-only and is not authentication. Do not use this setup for production or confidential records.
