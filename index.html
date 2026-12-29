@@ -50,9 +50,9 @@ function refreshSharedState(){
    if(data&&data.state&&Array.isArray(data.state.trainees)&&Array.isArray(data.state.followups)){
     state=data.state;sharedSyncReady=true;
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-    // Do not rebuild the login form during background sync; that would clear
-    // the password field while a student is typing.
-    if(page!=="student-login" && page!=="student-dashboard")render();
+    // Background polling must never rebuild the current page: doing so
+    // destroys unsaved form values and can dismiss the mobile keyboard.
+    // The latest shared state is used the next time the user navigates/renders.
    }else if(data&&data.state===null&&!sharedSyncReady){sharedSyncReady=true;persistSharedState();}
   }finally{delete window[cb];}
  };
